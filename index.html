@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA 5 Mobile (APK/IPA) - Official Download</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Theme for a more "Official" feel */
+        :root {
+            --primary-color: #2c5282; /* Deep Blue, more trustworthy */
+            --secondary-color: #e53e3e; /* A rich red, not pure neon */
+            --dark-bg: #1a202c; /* Dark charcoal */
+            --light-text: #e2e8f0;
+            --muted-text: #a0aec0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            overflow-x: hidden;
+        }
+
+        /* Improved Shadows and Borders */
+        .card-shadow {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button {
+            background-color: var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(var(--secondary-color, 229, 62, 62), 0.5);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .cta-button:hover {
+            background-color: #c53030;
+            box-shadow: 0 8px 20px rgba(var(--secondary-color, 229, 62, 62), 0.7);
+            transform: translateY(-2px);
+        }
+
+        /* --- Logo Styling for a realistic look --- */
+        .gta-logo {
+            width: 80%; /* Larger on mobile */
+            max-width: 250px; /* Max width for larger screens */
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4)) brightness(1.1); /* Subtle shadow and brightness */
+        }
+
+        /* --- Carousel Animation --- */
+        @keyframes scrollHorizontal {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 200%;
+            animation: scrollHorizontal 30s linear infinite;
+        }
+
+        .carousel-item {
+            flex: 0 0 70vw; /* Each item takes 70% of the viewport width, allowing partial next image */
+            padding: 0 6px; /* Spacing between images */
+        }
+
+        /* Testimonial Scroll Animation */
+        .testimonial-container {
+            height: 120px; /* Slightly adjusted height for testimonials */
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes scrollVertical {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100%); }
+        }
+
+        .testimonial-track {
+            display: flex;
+            flex-direction: column;
+            animation: scrollVertical 20s linear infinite;
+            padding-bottom: 120px; /* Ensures smooth loop */
+        }
+
+        .testimonial-item {
+            flex-shrink: 0;
+            width: 100%;
+            padding-bottom: 1rem; /* Space between testimonials */
+        }
+
+        /* Modal specific styling */
+        .modal-card {
+            background-color: #2d3748; /* Darker blue-gray */
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+        }
+        /* Style for the banner ad container */
+        .ad-banner-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 1rem 0;
+            background-color: #1a202c; /* Match dark background */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#2c5282',
+                        'secondary-red': '#e53e3e',
+                        'dark-gray': '#1a202c',
+                        'light-gray': '#e2e8f0',
+                        'muted-gray': '#a0aec0',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Popunder for americapartyteam.com -->
+    <script type='text/javascript' src='//pl27886534.effectivegatecpm.com/21/7a/d3/217ad35d0eba4831485d698e8fdeb614.js'></script>
+    <!-- End Popunder -->
+</head>
+<body class="min-h-screen flex flex-col items-center p-0">
+
+    <!-- Main Content Container (Compact Mobile Layout) -->
+    <div class="w-full max-w-md mx-auto flex flex-col min-h-screen bg-gray-800/70 card-shadow">
+
+        <!-- Header and Logo -->
+        <header class="p-4 flex flex-col items-center bg-gray-900/80 border-b-2 border-primary-blue">
+            <img src="https://preview.redd.it/vetzwp2cnoh91.jpg?auto=webp&s=b10356482b6e8c605104edb606ab1cefc194bbe2"
+                 onerror="this.onerror=null;this.src='https://placehold.co/250x80/1a202c/2c5282?text=GTA+5+Mobile';"
+                 alt="GTA 5 Mobile Official Logo" class="gta-logo mb-3">
+            <h1 class="text-2xl font-extrabold tracking-wide text-light-gray text-center">
+                OFFICIAL GTA 5 MOBILE
+            </h1>
+            <p class="text-sm text-muted-gray mt-1">Download the full experience for Android & iOS</p>
+        </header>
+
+        <!-- Active User Counter -->
+        <div class="text-center py-3 bg-gray-800/90 border-b border-gray-700">
+            <p class="text-xs tracking-wider uppercase text-muted-gray">Verified Active Players:</p>
+            <p id="user-counter" class="text-3xl font-black text-secondary-red leading-none mt-1">7,451</p>
+        </div>
+
+        <!-- Animated Screenshot Carousel -->
+        <div class="w-full overflow-hidden py-4 bg-gray-800">
+            <h2 class="text-sm uppercase tracking-widest text-center mb-3 text-primary-blue">Exclusive Mobile Gameplay</h2>
+            <div id="carousel-track" class="carousel-track">
+                <!-- Image URLs are duplicated here to ensure seamless looping -->
+                <!-- Set 1 -->
+                <div class="carousel-item"><img src="https://wallpapers.com/images/hd/gta-5-pictures-lwvwbk4tqh15wibj.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x280/000000/e53e3e?text=GTA+Mobile+1';" class="w-full h-40 object-cover rounded-lg shadow-md" alt="GTA 5 Mobile Screenshot 1"></div>
+                <div class="carousel-item"><img src="https://preview.redd.it/high-resolution-screenshots-from-gta-vi-trailer-v0-1spo2s6wqe4c1.png?width=3840&format=png&auto=webp&s=3b584684c1793b4b06e7906f2366e62fdd893e6d" onerror="this.onerror=null;this.src='https://placehold.co/500x280/000000/e53e3e?text=GTA+Mobile+2';" class="w-full h-40 object-cover rounded-lg shadow-md" alt="GTA 5 Mobile Screenshot 2"></div>
+                <div class="carousel-item"><img src="https://i.imgur.com/GgZpjkh.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x280/000000/e53e3e?text=GTA+Mobile+3';" class="w-full h-40 object-cover rounded-lg shadow-md" alt="GTA 5 Mobile Screenshot 3"></div>
+                <div class="carousel-item"><img src="https://i.imgur.com/C5GKaAI.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x280/000000/e53e3e?text=GTA+Mobile+4';" class="w-full h-40 object-cover rounded-lg shadow-md" alt="GTA 5 Mobile Screenshot 4"></div>
+                
+                <!-- Set 2 (Duplicated for infinite scroll effect) -->
+                <div class="carousel-item"><img src="https://wallpapers.com/images/hd/gta-5-pictures-lwvwbk4tqh15wibj.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x280/000000/e53e3e?text=GTA+Mobile+1';" class="w-full h-40 object-cover rounded-lg shadow-md" alt="GTA 5 Mobile Screenshot 1 Duplicate"></div>
+                <div class="carousel-item"><img src="https://preview.redd.it/high-resolution-screenshots-from-gta-vi-trailer-v0-1spo2s6wqe4c1.png?width=3840&format=png&auto=webp&s=3b584684c1793b4b06e7906f2366e62fdd893e6d" onerror="this.onerror=null;this.src='https://placehold.co/500x280/000000/e53e3e?text=GTA+Mobile+2';" class="w-full h-40 object-cover rounded-lg shadow-md" alt="GTA 5 Mobile Screenshot 2 Duplicate"></div>
+                <div class="carousel-item"><img src="https://i.imgur.com/GgZpjkh.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x280/000000/e53e3e?text=GTA+Mobile+3';" class="w-full h-40 object-cover rounded-lg shadow-md" alt="GTA 5 Mobile Screenshot 3 Duplicate"></div>
+                <div class="carousel-item"><img src="https://i.imgur.com/C5GKaAI.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x280/000000/e53e3e?text=GTA+Mobile+4';" class="w-full h-40 object-cover rounded-lg shadow-md" alt="GTA 5 Mobile Screenshot 4 Duplicate"></div>
+            </div>
+        </div>
+
+        <!-- Main Call to Action and Banner Ad -->
+        <main class="flex-grow p-4">
+            <p class="text-sm text-center text-muted-gray mb-6">
+                Experience the complete **Grand Theft Auto V** world, perfectly optimized for your Android and iOS devices. Enjoy stunning graphics, seamless gameplay, and all your favorite missions on the go.
+            </p>
+
+            <button id="download-button" class="w-full py-4 text-xl font-bold uppercase tracking-widest rounded-xl text-white cta-button mb-6">
+                GET YOUR DOWNLOAD NOW
+            </button>
+            
+            <!-- Banner 300x250 for americapartyteam.com - Placed inside the main body -->
+            <div class="ad-banner-container">
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '9e046f06081b564b0bafe23f90a3a8ae',
+                        'format' : 'iframe',
+                        'height' : 250,
+                        'width' : 300,
+                        'params' : {}
+                    };
+                    document.write('<scr' + 'ipt type="text/javascript" src="http' + (location.protocol === 'https:' ? 's' : '') + '://effectivegatecpm.com/9e046f06081b564b0bafe23f90a3a8ae/invoke.js"></scr' + 'ipt>');
+                </script>
+            </div>
+            <!-- End Banner Ad -->
+
+        </main>
+
+        <!-- Animated Testimonials Section (Social Proof) -->
+        <section class="p-4 bg-gray-900/80 border-t-2 border-primary-blue mt-auto">
+            <h3 class="text-center text-sm uppercase tracking-widest text-primary-blue mb-3">What Our Players Say</h3>
+            <div class="testimonial-container card-shadow rounded-lg bg-gray-800 p-2">
+                <div class="testimonial-track" id="testimonial-track">
+                    <!-- Testimonial List (Duplicated for scrolling) -->
+                    <div class="testimonial-item p-2 text-sm text-gray-300 border-l-4 border-secondary-red pl-3">
+                        <p class="font-semibold text-light-gray">"Absolutely incredible! Plays just like the console version. A must-have."</p>
+                        <p class="text-right text-gray-400 text-xs mt-1">- Michael S., USA</p>
+                    </div>
+                    <div class="testimonial-item p-2 text-sm text-gray-300 border-l-4 border-secondary-red pl-3">
+                        <p class="font-semibold text-light-gray">"Smooth performance even on my older Android device. Highly impressed!"</p>
+                        <p class="text-right text-gray-400 text-xs mt-1">- Chloe L., UK</p>
+                    </div>
+                    <div class="testimonial-item p-2 text-sm text-gray-300 border-l-4 border-secondary-red pl-3">
+                        <p class="font-semibold text-light-gray">"The installation was straightforward, and the game runs perfectly. 10/10."</p>
+                        <p class="text-right text-gray-400 text-xs mt-1">- David P., Australia</p>
+                    </div>
+                    <div class="testimonial-item p-2 text-sm text-gray-300 border-l-4 border-secondary-red pl-3">
+                        <p class="font-semibold text-light-gray">"Can't believe I'm playing GTA V on my phone! Best mobile port ever."</p>
+                        <p class="text-right text-gray-400 text-xs mt-1">- Sophia M., Germany</p>
+                    </div>
+
+                    <!-- Duplicated Set for infinite scroll -->
+                    <div class="testimonial-item p-2 text-sm text-gray-300 border-l-4 border-secondary-red pl-3">
+                        <p class="font-semibold text-light-gray">"Absolutely incredible! Plays just like the console version. A must-have."</p>
+                        <p class="text-right text-gray-400 text-xs mt-1">- Michael S., USA</p>
+                    </div>
+                    <div class="testimonial-item p-2 text-sm text-gray-300 border-l-4 border-secondary-red pl-3">
+                        <p class="font-semibold text-light-gray">"Smooth performance even on my older Android device. Highly impressed!"</p>
+                        <p class="text-right text-gray-400 text-xs mt-1">- Chloe L., UK</p>
+                    </div>
+                    <div class="testimonial-item p-2 text-sm text-gray-300 border-l-4 border-secondary-red pl-3">
+                        <p class="font-semibold text-light-gray">"The installation was straightforward, and the game runs perfectly. 10/10."</p>
+                        <p class="text-right text-gray-400 text-xs mt-1">- David P., Australia</p>
+                    </div>
+                    <div class="testimonial-item p-2 text-sm text-gray-300 border-l-4 border-secondary-red pl-3">
+                        <p class="font-semibold text-light-gray">"Can't believe I'm playing GTA V on my phone! Best mobile port ever."</p>
+                        <p class="text-right text-gray-400 text-xs mt-1">- Sophia M., Germany</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="p-3 text-center text-xs text-gray-500 bg-black/70 border-t border-gray-700 mt-2">
+            &copy; 2024 GTA Mobile Project. All rights reserved. Not officially affiliated with Rockstar Games.
+        </footer>
+    </div>
+
+    <!-- Download Modal -->
+    <div id="download-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+        <div class="bg-gray-800 modal-card w-full max-w-sm rounded-xl p-6 relative">
+            <h3 class="text-2xl font-bold mb-4 text-primary-blue text-center">GTA 5 Mobile Installation Details</h3>
+            
+            <button id="close-modal" class="absolute top-3 right-3 text-gray-400 hover:text-white text-3xl font-light leading-none">&times;</button>
+
+            <div class="space-y-3 mb-6 text-sm text-gray-300">
+                <div class="flex justify-between items-center p-2 bg-gray-700 rounded-lg">
+                    <span class="font-semibold text-primary-blue">File Size:</span>
+                    <span>Optimized 1.1 GB</span>
+                </div>
+                <div class="flex justify-between items-center p-2 bg-gray-700 rounded-lg">
+                    <span class="font-semibold text-primary-blue">Android:</span>
+                    <span>Android 7.0+ (APK)</span>
+                </div>
+                <div class="flex justify-between items-center p-2 bg-gray-700 rounded-lg">
+                    <span class="font-semibold text-primary-blue">iOS:</span>
+                    <span>iOS 13+ (IPA)</span>
+                </div>
+                <p class="pt-2 text-center text-gray-400 text-xs">
+                    Your secure download will begin after a quick verification step to ensure compatibility.
+                </p>
+            </div>
+
+            <a href="https://lockedapp.org/cl/i/1o468e" id="verify-download-link" class="block w-full text-center py-3 text-lg font-bold uppercase tracking-widest rounded-xl text-white cta-button">
+                VERIFY & DOWNLOAD
+            </a>
+        </div>
+    </div>
+
+
+    <!-- JavaScript for Interactivity and Smartlink Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const downloadButton = document.getElementById('download-button');
+            const downloadModal = document.getElementById('download-modal');
+            const closeModalButton = document.getElementById('close-modal');
+            const userCounter = document.getElementById('user-counter');
+            const verifyLink = document.getElementById('verify-download-link');
+            
+            // Smartlink constants
+            const SMARTLINK_KEY = 'smartlink_clicked';
+            const smartlinkUrl = 'https://www.effectivegatecpm.com/mrd68p46?key=697a37121fa9807958c983bf13939496';
+
+            // 1. UPDATED: Set CPA link directly to the button's href (in HTML structure above).
+            // This line is no longer necessary as it's set in the anchor tag:
+            // verifyLink.href = 'https://lockedapp.org/cl/i/1o468e'; 
+
+            // 2. Global Smartlink Logic (Triggers once on first click anywhere on the page)
+            function handleGlobalClick(event) {
+                // Check if the smartlink has been triggered previously in this session/browser storage
+                if (!localStorage.getItem(SMARTLINK_KEY)) {
+                    // Set flag immediately to true
+                    localStorage.setItem(SMARTLINK_KEY, 'true');
+
+                    // Open smartlink in a new tab/window
+                    window.open(smartlinkUrl, '_blank');
+                    
+                    // Note: The original event (e.g., button click) will still usually proceed,
+                    // which is often the intended behavior for ad networks.
+                }
+            }
+
+            // Add listener to the entire document body in the capturing phase to catch clicks early
+            document.body.addEventListener('click', handleGlobalClick, true);
+
+            // 3. Modal Logic 
+            downloadButton.addEventListener('click', () => {
+                downloadModal.classList.remove('hidden');
+                downloadModal.classList.add('flex');
+            });
+
+            closeModalButton.addEventListener('click', () => {
+                downloadModal.classList.add('hidden');
+                downloadModal.classList.remove('flex');
+            });
+            
+            // Close modal when clicking outside
+            downloadModal.addEventListener('click', (e) => {
+                if (e.target === downloadModal) {
+                    downloadModal.classList.add('hidden');
+                    downloadModal.classList.remove('flex');
+                }
+            });
+
+            // 4. Dynamic Active User Counter
+            let currentUsers = 7451; // Starting base number
+
+            function updateCounter() {
+                // Fluctuate the number slightly (e.g., +/- 50)
+                const fluctuation = Math.floor(Math.random() * 101) - 50;
+                let newUsers = currentUsers + fluctuation;
+                
+                // Keep the number within a reasonable range (e.g., 7000-8000)
+                if (newUsers < 7000) newUsers = 7050;
+                if (newUsers > 8000) newUsers = 7950;
+                
+                currentUsers = newUsers;
+                userCounter.textContent = newUsers.toLocaleString('en-US');
+            }
+
+            // Update every 3 seconds for a more subtle change
+            setInterval(updateCounter, 3000);
+            
+            // Initial call to set the counter immediately
+            updateCounter(); 
+        });
+    </script>
+    
+    <!-- Social Bar for americapartyteam.com - Inserted right above the closing </body> tag -->
+    <script type='text/javascript' src='//pl27886538.effectivegatecpm.com/29/dd/3f/29dd3fe44e7264fd5606a47629e4fffd.js'></script>
+    <!-- End Social Bar -->
+</body>
+</html>
+
